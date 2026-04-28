@@ -1,0 +1,144 @@
+/*student.css — GCECC Student Product Catalog
+   Sidebar + shared utility styles*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --green-dark:  #064e3b;
+  --green:       #097969;
+  --green-mid:   #10b981;
+  --green-light: #d1fae5;
+  --green-pale:  #ecfdf5;
+  --gold:        #f59e0b;
+  --gold-light:  #fef3c7;
+  --red:         #ef4444;
+  --red-light:   #fee2e2;
+  --text:        #151a2d;
+  --text-mid:    #374151;
+  --text-muted:  #6b7280;
+  --border:      #e5e7eb;
+  --bg:          #f4f7f6;
+  --card:        #ffffff;
+  --shadow-sm:   0 2px 8px rgba(0,0,0,0.05);
+  --shadow:      0 4px 16px rgba(0,0,0,0.08);
+  --radius:      12px;
+  --radius-sm:   8px;
+  --font:        'Poppins', sans-serif;
+  --transition:  0.3s ease;
+  --sidebar-w:   270px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/*SIDEBAR */
+.sidebar {
+  width: var(--sidebar-w);
+  position: fixed;
+  top: 0; left: 0;
+  height: 100vh;
+  background: #fff;
+  border-right: 1px solid var(--border);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  transition: transform var(--transition);
+  transform: translateX(-100%);
+}
+.sidebar.open { transform: translateX(0); }
+@media (min-width: 768px) { .sidebar { transform: translateX(0); } }
+
+.sidebar-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 199;
+}
+.sidebar-overlay.show { display: block; }
+@media (min-width: 768px) { .sidebar-overlay { display: none !important; } }
+
+/* Logo */
+.sidebar-header {
+  padding: 20px 22px 16px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.sidebar-header img { width: 135px; display: block; }
+
+/* Nav */
+.sidebar-nav { flex: 1; padding: 10px; display: flex; flex-direction: column; gap: 2px; }
+
+.nav-section-label {
+  font-size: 0.67rem; font-weight: 700; color: #aaa;
+  text-transform: uppercase; letter-spacing: 1px;
+  padding: 14px 12px 5px;
+}
+
+.nav-link {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  color: var(--text-mid);
+  text-decoration: none;
+  font-size: 0.875rem; font-weight: 500;
+  transition: var(--transition);
+  cursor: pointer;
+  border: none; background: none; width: 100%; text-align: left;
+}
+.nav-link:hover  { background: var(--green-pale); color: var(--green); }
+.nav-link.active { background: var(--green-light); color: var(--green-dark); font-weight: 600; }
+.nav-link .material-symbols-rounded { font-size: 1.15rem; flex-shrink: 0; }
+
+.sidebar-footer {
+  padding: 10px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+/* MOBILE TOPBAR  */
+.mobile-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 16px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+}
+@media (min-width: 768px) { .mobile-topbar { display: none; } }
+
+.hamburger-btn {
+  background: none; border: none; cursor: pointer;
+  color: var(--text); display: flex; align-items: center;
+}
+.mobile-logo img { width: 95px; }
+
+/* BADGES */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 999px;
+  font-size: 0.71rem; font-weight: 700;
+}
+.badge .material-symbols-rounded { font-size: 0.8rem; }
+.badge-instock  { background: var(--green-light); color: #065f46; }
+.badge-lowstock { background: #fef3c7;            color: #92400e; }
+.badge-outstock { background: #f3f4f6;            color: #6b7280; }
+
+.price-tag { font-size: 0.95rem; font-weight: 700; color: var(--green); }
+
+.section-title {
+  font-size: 1rem; font-weight: 700; color: var(--text);
+  display: flex; align-items: center; gap: 8px;
+}
+.section-title .material-symbols-rounded { color: var(--green); font-size: 1.2rem; }
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
